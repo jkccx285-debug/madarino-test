@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تست صدای مدارینو</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:sans-serif;padding:20px;text-align:center}
+button{font-size:22px;padding:18px;width:100%}
+p{font-size:24px}
+</style>
+</head>
+<body>
+<button id="b">🎤 بزن و حرف بزن</button>
+<p id="o">آماده</p>
+<script>
+const o=document.getElementById('o');
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+document.getElementById('b').onclick=()=>{
+  if(!SR){o.textContent='این مرورگر تشخیص گفتار ندارد';return;}
+  const r=new SR();
+  r.lang='fa-IR';
+  r.onstart=()=>o.textContent='گوش می‌دهم...';
+  r.onresult=e=>o.textContent='✅ '+e.results[0][0].transcript;
+  r.onerror=e=>o.textContent='❌ خطا: '+e.error;
+  r.onend=()=>{if(o.textContent==='گوش می‌دهم...')o.textContent='چیزی نشنیدم';};
+  r.start();
+};
+</script>
+</body>
+</html>
